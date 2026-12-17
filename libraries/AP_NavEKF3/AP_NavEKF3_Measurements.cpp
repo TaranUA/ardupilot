@@ -559,6 +559,13 @@ bool NavEKF3_core::readDeltaVelocity(uint8_t ins_index, Vector3F &dVel, ftype &d
 // check for new valid GPS data and update stored measurement if available
 void NavEKF3_core::readGpsData()
 {
+#if EK3_FEATURE_EXTERNAL_NAV
+    if (frontend->sources.getPosXYSource(core_index) == AP_NavEKF_Source::SourceXY::EXTNAV) {
+        gpsIsInUse = false;
+        return;
+    }
+#endif // EK3_FEATURE_EXTERNAL_NAV
+
     // check for new GPS data
     const auto &gps = dal.gps();
 

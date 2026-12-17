@@ -140,6 +140,12 @@ bool MAVLink_routing::check_and_forward(uint8_t framing_status,
         return true;
     }
 
+    // Keep vision-position estimates on the receiving vehicle.
+    if (msg.msgid == MAVLINK_MSG_ID_GLOBAL_VISION_POSITION_ESTIMATE ||
+        msg.msgid == MAVLINK_MSG_ID_VISION_POSITION_ESTIMATE) {
+        return true;
+    }
+
     const bool from_private_channel = in_link.is_private();
 
     if (msg.msgid == MAVLINK_MSG_ID_HEARTBEAT) {
